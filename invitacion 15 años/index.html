@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación 15 Años</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/js/main.js"></script>
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+<h2> Bienvenidos a la invitación de </h2>
+    <h1>Sofía</h1>
+
+    <h2>Mis XV Años</h2>
+    <!-- Initial Music Selection Screen -->
+    <div id="music-selection-screen" class="music-selection-screen">
+        <div class="music-selection-container">
+            <h2 class="main-title">¿Quieres entrar con música o sin música?</h2>
+            
+            <div class="button-group">
+                <button id="with-music-btn" class="music-btn">
+                    <!-- <span class="btn-icon">🎵</span> -->
+                    <span class="btn-text">Con música</span>
+                </button>
+                
+                <button id="without-music-btn" class="music-btn">
+                    <!-- <span class="btn-icon">🔇</span> -->
+                    <span class="btn-text">Sin música</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Landing Page (hidden initially) -->
+    <div id="main-landing" class="main-landing hidden">
+
+        <!-- Your main landing page content goes here -->
+        <h1>Bienvenido a la Invitación</h1>
+        <!-- Add your main content here -->
+         <!-- ============================
+      HERO PRINCIPAL
+============================ -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <img src="img/hero.jpg" alt="Foto principal" class="hero-img">
+
+    <div class="hero-content">
+        <h1 class="event-name">Mis 15 Años</h1>
+        <p class="event-phrase">Una noche para recordar siempre</p>
+        <button class="btn-ver-invitacion">Ver más</button>
+    </div>
+</section>
+
+<!-- ============================
+      CUENTA REGRESIVA
+============================ -->
+
+<!-- Main Landing Page (hidden initially) -->
+<div id="main-landing" class="main-landing hidden">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Decorative elements -->
+        <div class="hero-decoration hero-decoration-left">✨</div>
+        <div class="hero-decoration hero-decoration-right">✨</div>
+        
+        <!-- Hero Container -->
+        <div class="hero-container">
+            <!-- Main Photo -->
+            <div class="hero-photo-wrapper">
+                <img src="img/IMG-20251128-WA0000.jpg" alt="Event Photo" class="hero-photo" id="hero-photo">
+                <!-- Update the src above to your main photo path -->
+            </div>
+            
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <!-- Event Name / Title -->
+                <h1 class="hero-title" id="hero-title">
+                    Mi Quinceañera
+                    <!-- Edit the event name above -->
+                </h1>
+                
+                <!-- Special Phrase -->
+                <p class="hero-phrase" id="hero-phrase">
+                    Un día especial que quiero compartir contigo
+                    <!-- Edit the special phrase above -->
+                </p>
+                
+                
+                <!-- View Invitation Button -->
+                <button class="hero-btn" id="view-invitation-btn">
+                    <span class="btn-icon">📋</span>
+                    <span class="btn-text">Ver Invitación</span>
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+
+<!-- visible del conteo -->
+<div id="countdown">
+    <div class="countdown-item">
+        <span id="days">00</span>
+        <small>DÍAS</small>
+    </div>
+    <div class="countdown-item">
+        <span id="hours">00</span>
+        <small>HORAS</small>
+    </div>
+    <div class="countdown-item">
+        <span id="minutes">00</span>
+        <small>MINUTOS</small>
+    </div>
+    <div class="countdown-item">
+        <span id="seconds">00</span>
+        <small>SEGUNDOS</small>
+    </div>
+</div>
+
+
+<!-- ============================
+      INFORMACIÓN DEL EVENTO
+============================ -->
+<section class="info-evento">
+    <h2>Información del Evento</h2>
+
+    <div class="info-card">
+        <h3> Fecha</h3>
+        <p>24 de Enero 2026</p>
+    </div>
+
+    <div class="info-card">
+        <h3> Hora</h3>
+        <p>22:00 hs</p>
+    </div>
+
+    <div class="info-card">
+        <h3> Lugar</h3>
+        <p>Salón Canzonieri 
+            (Bolivia 725)
+        </p>
+    </div>
+
+   <section class="location-section">
+    <h2 class="section-title">Ubicación</h2>
+
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/place/Canzonieri/@-26.8111241,-65.2037006,17z/data=!3m1!4b1!4m6!3m5!1s0x94225eccbf6079c5:0x7e24429698ade3a8!8m2!3d-26.8111241!4d-65.2037006!16s%2Fg%2F1hc17wswp?entry=ttu&g_ep=EgoyMDI1MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+            width="100%" 
+            height="250"
+            style="border:100; border-radius:12px;"
+            
+            >
+        </iframe>
+    </div>
+</section>
+
+<!-- ============================
+      GALERÍA
+============================ -->
+<section class="galeria">
+    <h2>Galería</h2>
+
+    <div class="galeria-slider">
+        <div class="galeria-track">
+            <div class="galeria-item"><img src="img/1.jpg" alt=""></div>
+            <div class="galeria-item"><img src="img/2.jpg" alt=""></div>
+            <div class="galeria-item"><img src="img/3.jpg" alt=""></div>
+            <div class="galeria-item"><img src="img/4.png" alt=""></div>
+            <div class="galeria-item"><img src="img/5.png" alt=""></div>
+            <div class="galeria-item"><img src="img/6.png" alt=""></div>
+            <div class="galeria-item"><img src="img/7.png" alt=""></div>
+        </div>
+
+        <button class="galeria-btn prev">‹</button>
+        <button class="galeria-btn next">›</button>
+    </div>
+</section>
+
+
+<!-- ============================
+      RSVP
+============================ -->
+<section class="rsvp">
+    <h2>Confirmar asistencia</h2>
+
+    <form id="rsvp-form">
+        <input type="text" placeholder="Tu nombre" required>
+        <input type="number" placeholder="Cantidad de acompañantes" min="0" required>
+        <button type="submit">Confirmar</button>
+    </form>
+
+    <p id="rsvp-msg" class="hidden">¡Gracias por confirmar! 💚</p>
+</section>
+
+<!-- ============================
+      FOOTER
+============================ -->
+<footer class="footer">
+    <p>Con cariño — Mis 15</p>
+</footer>
+
+    </div>
+
+    <!-- Audio element for background music -->
+    <audio id="background-music" loop>
+        <!-- Update this path to your audio file -->
+        <source src="audio/SpotiDownloader.com - GUAYA - Lucho RK.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="js/main.js"></script>
+<script>
+    const track = document.querySelector('.galeria-track');
+    const slides = Array.from(track.children);
+    const nextBtn = document.querySelector('.galeria-btn.next');
+    const prevBtn = document.querySelector('.galeria-btn.prev');
+    let index = 0;
+
+    function updateSlide() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        index = (index + 1) % slides.length;
+        updateSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        index = (index - 1 + slides.length) % slides.length;
+        updateSlide();
+    });
+
+    // Auto deslizamiento
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        updateSlide();
+    }, 4000);
+</script>
+
+
+
+</body>
+</html>

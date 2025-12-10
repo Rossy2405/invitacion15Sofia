@@ -1,0 +1,602 @@
+// ============================================
+// Variables - Easy to edit colors and settings
+// ============================================
+// ============================================
+// Paleta VERDE + PLATEADO ELEGANTE
+// ============================================
+$color-bg: #0e0d0e;            // Negro carbón
+$color-primary: #2a572c;       // Verde bosque
+$color-primary-light: #7dbf8e; // Verde jade suave
+$color-secondary: #8a9a8c;     // Verde gris humo
+$color-silver: #cfd3d6;        // Plateado frío
+$color-contrast: #f2f2ef;      // Marfil frío
+
+// Tipografías
+$font-title: 'Cormorant Garamond', serif;
+$font-deco: 'Great Vibes', cursive;
+$font-text: 'Poppins', sans-serif;
+
+
+// Ejemplo de uso
+body {
+    font-family: $font-text;
+    background-color: $color-bg;
+    color: $color-contrast;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: $font-title;
+    font-weight: 400;
+    color: $color-primary-light; // Jade suave
+}
+
+.event-name {
+    font-family: $font-deco;
+    font-size: 3.5rem;
+    color: $color-silver;
+    text-shadow: 0 0 8px rgba(207, 211, 214, 0.4);
+}
+
+
+// ============================================
+// Base Styles
+// ============================================
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Great Vibes', cursive;
+    background-color: $color-bg;
+    color: $font-text;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+// ============================================
+// Music Selection Screen
+// ============================================
+.music-selection-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: $color-bg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    
+    // Hidden state for fade-out
+    &.fade-out {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.music-selection-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+}
+
+// Main title styling
+.main-title {
+    font-size: 2.5rem;
+    color: $font-title;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    line-height: 1.3;
+    
+    // Responsive font size
+    @media (max-width: 768px) {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+// Button group container
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+// Music selection buttons
+.boton-musica {
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    background: $color-green;
+    color: $color-silver;
+    border: none;
+    border-radius: 12px;
+
+    // Responsive sizing
+    @media (max-width: 768px) {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 480px) {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+
+
+// Button icon styling
+.btn-icon {
+    font-size: 1.5rem;
+    color: $color-contrast;
+    
+    @media (max-width: 768px) {
+        font-size: 1.3rem;
+    }
+}
+
+// Button text styling
+.btn-text {
+    color: $color-primary;
+}
+
+// ============================================
+// Main Landing Page
+// ============================================
+.main-landing {
+    min-height: 100vh;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    
+    // Visible state for fade-in
+    &.fade-in {
+        opacity: 1;
+    }
+    
+    // Hidden state (initial)
+    &.hidden {
+        display: none;
+    }
+}
+
+// ============================================
+// Utility Classes
+// ============================================
+.hidden {
+    display: none;
+}
+
+// ============================================
+// Hero Section Variables
+// ============================================
+$hero-phrase-color: #7ecf7e; // Special phrase color
+$countdown-color: #d4af37; // Countdown numbers color
+
+// ============================================
+// Animation Keyframes
+// ============================================
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+// ============================================
+// Hero Section
+// ============================================
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow: hidden;
+    background-color: $bg-color;
+}
+
+// Decorative elements
+.hero-decoration {
+    position: absolute;
+    font-size: 2rem;
+    color: $details-color;
+    opacity: 0.6;
+    animation: pulse 3s ease-in-out infinite;
+    z-index: 1;
+    
+    &.hero-decoration-left {
+        top: 10%;
+        left: 5%;
+        
+        @media (max-width: 768px) {
+            left: 2%;
+            font-size: 1.5rem;
+        }
+    }
+    
+    &.hero-decoration-right {
+        bottom: 10%;
+        right: 5%;
+        animation-delay: 1.5s;
+        
+        @media (max-width: 768px) {
+            right: 2%;
+            font-size: 1.5rem;
+        }
+    }
+}
+
+// Hero Container
+.hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+// ============================================
+// Hero Photo
+// ============================================
+.hero-photo-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 3px solid $details-color;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.3s forwards;
+    
+    @media (max-width: 768px) {
+        max-width: 400px;
+        border-width: 2px;
+    }
+    
+    @media (max-width: 480px) {
+        max-width: 100%;
+    }
+}
+
+.hero-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+// ============================================
+// Hero Content
+// ============================================
+.hero-content {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+// Event Name / Title
+.hero-title {
+    font-size: 3.5rem;
+    color: $main-text;
+    font-weight: 700;
+    margin: 0;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.6s forwards;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    
+    @media (max-width: 768px) {
+        font-size: 2.5rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 2rem;
+    }
+}
+
+// Special Phrase
+.hero-phrase {
+    font-size: 1.5rem;
+    color: $hero-phrase-color;
+    font-weight: 400;
+    font-style: italic;
+    margin: 0;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.9s forwards;
+    max-width: 600px;
+    line-height: 1.6;
+    
+    @media (max-width: 768px) {
+        font-size: 1.2rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+}
+
+// ============================================
+// Countdown Timer
+// ============================================
+.countdown-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1.2s forwards;
+    flex-wrap: wrap;
+    
+    @media (max-width: 480px) {
+        gap: 0.5rem;
+    }
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    
+    @media (max-width: 768px) {
+        min-width: 70px;
+    }
+    
+    @media (max-width: 480px) {
+        min-width: 60px;
+    }
+}
+
+.countdown-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $countdown-color;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    transition: transform 0.3s ease;
+    
+    @media (max-width: 768px) {
+        font-size: 2.5rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 2rem;
+    }
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    color: $main-text;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    
+    @media (max-width: 480px) {
+        font-size: 0.75rem;
+    }
+}
+
+.countdown-separator {
+    font-size: 2.5rem;
+    color: $countdown-color;
+    font-weight: 700;
+    margin: 0 0.5rem;
+    opacity: 0.7;
+    
+    @media (max-width: 768px) {
+        font-size: 2rem;
+    }
+    
+    @media (max-width: 480px) {
+        font-size: 1.5rem;
+        margin: 0 0.25rem;
+    }
+}
+
+// Countdown number animation on update
+.countdown-item.updated .countdown-number {
+    animation: pulse 0.5s ease;
+}
+
+// ============================================
+// Hero Button (View Invitation)
+// ============================================
+.hero-btn {
+    background-color: $button-color;
+    color: white;
+    border: 2px solid $details-color;
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1.5s forwards;
+    margin-top: 1rem;
+    
+    // Hover effect
+    &:hover {
+        background-color: $button-hover;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(126, 207, 126, 0.4);
+        border-color: $button-hover;
+    }
+    
+    // Active/pressed effect
+    &:active {
+        transform: translateY(-1px);
+    }
+    
+    // Responsive sizing
+    @media (max-width: 768px) {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+    }
+    
+    @media (max-width: 480px) {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+.hero-btn .btn-icon {
+    font-size: 1.5rem;
+    color: $details-color;
+    
+    @media (max-width: 768px) {
+        font-size: 1.3rem;
+    }
+}
+
+.hero-btn .btn-text {
+    color: white;
+}
+.location-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.location-section,
+.map-container,
+.map-container iframe {
+    display: block;
+    position: relative;
+    width: 100%;
+}
+
+.location-section {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.map-container {
+    max-width: 650px;
+    margin: 10 auto;
+    overflow: visible !important;
+}
+
+.map-container iframe {
+    z-index: 9999 !important;
+    border-radius: 12px;
+}
+
+.galeria {
+    text-align: center;
+    padding: 4rem 2rem;
+
+    h2 {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+        color: $plateado;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .galeria-slider {
+        position: relative;
+        width: 90%;
+        max-width: 900px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .galeria-track {
+        display: flex;
+        transition: transform 0.6s ease;
+    }
+
+    .galeria-item {
+        min-width: 100%;
+        height: 460px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .galeria-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.4);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: 0.3s;
+
+        &:hover {
+            background: rgba(0,0,0,0.7);
+        }
+
+        &.prev { left: 10px; }
+        &.next { right: 10px; }
+    }
+
+    @media (max-width: 480px) {
+        .galeria-item { height: 260px; }
+    }
+}
